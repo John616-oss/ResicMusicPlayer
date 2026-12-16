@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">ReSic</string>
+    <string name="notification_channel_playback">Music Playback</string>
+    <string name="notification_channel_playback_desc">Lockscreen media controls and background audio playback</string>
+</resources>
