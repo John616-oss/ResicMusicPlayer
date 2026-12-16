@@ -735,7 +735,7 @@ private class ProviderGuard(
         allow404AsNull: Boolean = false,
         block: suspend () -> HttpCallResult<T>
     ): T? {
-        val runner: suspend () -> T? = {
+        suspend fun runner(): T? {
             if (!isOnline()) {
                 throw ApiProtectionException(
                     provider = provider,
@@ -790,12 +790,12 @@ private class ProviderGuard(
 
                 if (status in 200..299) {
                     recordSuccess(latencyMs)
-                    return@runner result.body
+                    return result.body
                 }
 
                 if (allow404AsNull && status == 404) {
                     recordSuccess(latencyMs)
-                    return@runner null
+                    return null
                 }
 
                 val detail = ApiProtectionUtils.sanitizeUrlForLogs(result.errorMessage ?: "HTTP $status")
@@ -881,7 +881,7 @@ private class ProviderGuard(
         }
 
         return if (!flightKey.isNullOrBlank()) {
-            runSingleFlight(flightKey, runner)
+            runSingleFlight(flightKey) { runner() }
         } else {
             runner()
         }
