@@ -83,7 +83,7 @@ jobs:
 
       - name: Build Release APK
         env:
-          KEYSTORE_PATH: app/release-keystore.jks
+          KEYSTORE_PATH: ${{ github.workspace }}/app/release-keystore.jks
         run: gradle assembleRelease
 
       - name: Upload Release APK
